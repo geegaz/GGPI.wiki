@@ -2,10 +2,12 @@
 
 You'll find here more informations on how to use the GGPI datapack and its props packs.
 
-- Use the datapack
-  - Prop Placer
-  - Prop Eraser
-- Use props packs
+- [Use the datapack](https://github.com/geegaz/GGPI/wiki/GGPI#use-the-datapack)
+  - [Prop Placer](https://github.com/geegaz/GGPI/wiki/GGPI#prop-placer)
+  - [Prop Eraser](https://github.com/geegaz/GGPI/wiki/GGPI#prop-eraser)
+- [Use props packs](https://github.com/geegaz/GGPI/wiki/GGPI#use-props-packs)
+  - []()
+  - []()
 
 ## Use the datapack
 GGPI relies on a main datapack (the repository you're viewing) to actually place models. 
@@ -28,4 +30,6 @@ If you made a mistake and erased the wrong prop, you can undo the last erases by
 - **Shift-Right click:** undo erase prop
 
 ## Props Packs
-However, this datapack has no use without props packs. It's possible to create your own from scratch, but it's more of a pain for what it's worth when there is a [template pack](https://github.com/geegaz/GGPIPropsPack) available ! 
+However, this datapack has no use without props packs. They are resourcepacks needed to display 3D models properly as props, that can come with a datapack to get the props items more easily.
+
+Thankfully, there is a [template pack](https://github.com/geegaz/GGPIPropsPack) available. To create your own props pack, I'd recommend starting from this.
