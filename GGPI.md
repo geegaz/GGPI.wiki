@@ -2,6 +2,11 @@
 
 You'll find here more informations on how to use the GGPI datapack and its props packs.
 
+- Use the datapack
+  - Prop Placer
+  - Prop Eraser
+- Use props packs
+
 ## Use the datapack
 GGPI relies on a main datapack (the repository you're viewing) to actually place models. 
 This datapack adds 2 items, one for placing props and the other to erase props. To get them, use
