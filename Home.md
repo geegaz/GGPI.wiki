@@ -58,7 +58,8 @@ Use this tool to delete the props you placed.
 <br/>
 
 # Use prop packs
-However, this datapack has no use without **props packs**. They are a combination of a resourcepack + datapack needed to get and display props properly in the world.<br/>
+However, this datapack has no use without **props packs**. They are a resourcepack (+ datapack sometimes) needed to get and display props properly in the world.
+
 Here is the step-by-step process to make a prop pack, [using the provided helper app](#use-the-ggpi-prop-pack-helper) or [manually](#create-a-prop-manually).
 
 <br/>
@@ -78,9 +79,12 @@ Making and getting props manually can be tiring to set up. GGPI prop pack helper
 
 1. ### Set up your models
 
-GGPI displays models in the world using small invisible armor stands with the model on their head. To make sure the size and position of the model is right, and to work with the GGPI prop pack helper it's recommended to use the template pack provided with it in the "Packs" folder.
+GGPI displays models in the world using small invisible armor stands with the model on their head.
 
-The template already contains a base model to use as a parent, which has the display properties set up. Simply add `"parent": "prop/template/base"` to your model so you don't have to write the display properties.<br/>
+To make sure the size and position of the model is right, and to work with the GGPI prop pack helper it's recommended to **use the template pack provided with it in the "Packs" folder.**
+
+The template already contains a base model to use as a parent, which has the display properties set up. Simply add `"parent": "prop/template/base"` to your model so you don't have to write the display properties.
+
 In [Blockbench](https://blockbench.net/), fill the "Parent Model" field in your project properties with `prop/template/base`:
 
 [[images/Blockbench.png]]
@@ -133,22 +137,28 @@ Then, save your model in the "assets/minecraft/models/prop" folder to make sure 
 
 2. ### Fill in the fields
 
-Once you've created some models, launch "App.pyw".<br/>
-This window will open:
+Once you've created some models, launch "App.pyw". This window will open:
 
 [[images/helper_app.png]]
 
 Let's review what each of these fields are (fields marked with * are required):
 
 - ***Source resources directory:** resourcepack where your models are located. Your pack will look for models in ".../assets/minecraft/models/prop"
+
 - ***Base item & id:** the item to wich the custom model data will be added, and the fist 3 digits of the custom model data (to use as an id)
+
 - **Pack name:** name that will be used in the advancement tab and used to create the datapack namespace. If not specified, the name of the source directory will be used
+
 - ***Pack icon:** the item to use as the icon in the advancement tab, use `@model:...` with the name of a model in the pack to use this model as the icon
+
 - **Pack description:** description that will be used in both the "pack.mcmeta" and the advancement description
+
 - ***Exported resource pack directory:** name of the directory to export the resourcepack into. Need to create the directory, can be the same one as the source.
+
 - ***Exported data pack directory:** name of the directory to export the datapack into. Need to create the directory, must be new.
 
-When each of the required field is specified, click "Generate" to generate the pack in the export resourcepack and datapack directories !<br/>
+When each of the required field is specified, click "Generate" to generate the pack in the export resourcepack and datapack directories !
+
 Your current settings will be saved in "Resources/data.json", which means you can add models to the source resourcepack and re-generate the pack very fast.
 
 <br/>
