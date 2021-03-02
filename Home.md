@@ -14,7 +14,7 @@ You'll find here more informations on how to use the GGPI datapack and its props
 
 GGPI relies on a main datapack (the repository you're viewing) to actually place models in the world.
 
-To install it, download the latest version in [**Releases**]() or on [**Planet Minecraft**](), and put it in the "datapacks" folder of your world.
+To install it, download the latest version in [**Releases**](https://github.com/geegaz/GGPI/releases) or on [**Planet Minecraft** (coming soon)](), and put it in the "datapacks" folder of your world.
 
 Type `/reload` in the chat. If the datapack was installed properly you should see the "GGPI - Prop Interaction" advancement appear in the advancements screen.
 
@@ -28,7 +28,7 @@ Type `/reload` in the chat. If the datapack was installed properly you should se
 The GGPI datapack introduces 2 tools: the **Prop Placer** and the **Prop Eraser**.
 
 ## Prop Placer
-```mcfunction
+```
 /loot give @s loot geegaz:ggpi/items/prop_placer
 ```
 Use this tool to place a prop in the world.
@@ -42,7 +42,7 @@ Use this tool to place a prop in the world.
 <br/>
 
 ## Prop Eraser
-```mcfunction
+```
 /loot give @s loot geegaz:ggpi/items/prop_eraser
 ```
 Use this tool to delete the props you placed.
@@ -71,7 +71,7 @@ Here is the step-by-step process to make a prop pack, [using the provided helper
 
 Making and getting props manually can be tiring to set up. GGPI prop pack helper tries to help, by giving you an interface to generate automatically the custom model data and a datapack with the loot tables of all the props in the pack.
 
-[GGPI prop pack helper]()
+[GGPI prop pack helper](https://github.com/geegaz/GGPIPropPackHelper/releases)
 
 > GGPI prop pack helper was coded with Python 3.9, and so requires you to have Python installed to work.
 
@@ -175,7 +175,7 @@ If everything exported properly, you should see the advancement for your pack be
 
 Once everything is loaded, get the props with
 
-```mcfunction
+```
 /loot give @s loot <namespace>:ggpi/items/props/all_props
 /loot spawn ~ ~ ~ loot <namespace>:ggpi/items/props/all_props
 ```
