@@ -1,74 +1,195 @@
-**Welcome to the GGPI wiki page!**
+## Welcome to the GGPI wiki!
 
-You'll find here more informations on how to use the GGPI datapack and its props packs.
+You'll find here more informations on how to use the GGPI datapack and its props packs here
 
-- [Use the datapack](https://github.com/geegaz/GGPI/wiki/GGPI#use-the-datapack)
-  - [Prop Placer](https://github.com/geegaz/GGPI/wiki/GGPI#prop-placer)
-  - [Prop Eraser](https://github.com/geegaz/GGPI/wiki/GGPI#prop-eraser)
-- [Use props packs](https://github.com/geegaz/GGPI/wiki/GGPI#use-props-packs)
-  - [Using the template](https://github.com/geegaz/GGPI/wiki/GGPI#using-the-template)
-  - [Creating a props pack](https://github.com/geegaz/GGPI/wiki/GGPI#creating-a-props-pack)
-    - [Setting up your model](https://github.com/geegaz/GGPI/wiki/GGPI#setting-up-your-model)
-    - [Getting the prop](https://github.com/geegaz/GGPI/wiki/GGPI#getting-the-prop)
+> - [Installation](#installation)
+> - [Use the datapack]()
+>   - [Prop Placer]()
+>   - [Prop Eraser]()
+> - [Use props packs]()
+>   - [Use the GGPI prop pack helper]()
+>   - [Create a props pack manually]()
 
+# Installation
+
+GGPI relies on a main datapack (the repository you're viewing) to actually place models in the world.
+
+To install it, download the latest version in [**Releases**]() or on [**Planet Minecraft**](), and put it in the "datapacks" folder of your world.
+
+Type `/reload` in the chat. If the datapack was installed properly you should see the "GGPI - Prop Interaction" advancement appear in the advancements screen.
+
+[[images/ingame_datapack_installed.png]]
+
+<br/>
 
 
 # Use the datapack
-GGPI relies on a main datapack (the repository you're viewing) to actually place models. 
-This datapack adds 2 items, one for placing props and the other to erase props. To get them, use
-```
-/loot give @s loot geegaz:ggpi/items/prop_placer
-/loot give @s loot geegaz:ggpi/items/prop_eraser
-```
+
+The GGPI datapack introduces 2 tools: the **Prop Placer** and the **Prop Eraser**.
 
 ## Prop Placer
-To place a prop, use the Prop Placer with the prop in the other hand.
-- **Right click:** place prop
-- **Shift-Right click:** place prop aligned to the block
+```mcfunction
+/loot give @s loot geegaz:ggpi/items/prop_placer
+```
+Use this tool to place a prop in the world.
+
+- **Right click:** Place prop where you're looking. Uses your head's rotation to set the Y rotation of the prop.
+
+- **Shift-Right click:** Place prop snapped to the block. The Y rotation of the prop will be snapped to a 45° rotation too. This is useful to align models precisely and make fake blocks.
+
+[[images/prop_placer.png]]
+
+<br/>
 
 ## Prop Eraser
-To erase a prop, aim at a it and use the Prop Eraser. Note that a prop's hitbox is usually located around the bottom of the model.
+```mcfunction
+/loot give @s loot geegaz:ggpi/items/prop_eraser
+```
+Use this tool to delete the props you placed.
 
-If you made a mistake and erased the wrong prop, you can undo the last erases by shift-clicking with the Prop Eraser. Your last erases are forgotten if you leave the world / server.
+>If you made a mistake and erased the wrong prop, you can undo the last erases by shift-clicking with the Prop Eraser. Your last erases are forgotten if you leave the world / server.
+
 - **Right click:** erase prop
-- **Shift-Right click:** undo erase prop
 
+- **Shift-Right click:** Undo last erase.
 
+[[images/prop_eraser.png]]
+
+<br/>
 
 # Use props packs
-However, this datapack has no use without **props packs**. They are resourcepacks needed to display 3D models properly as props, and can come with a datapack to get the props items more easily.
+However, this datapack has no use without **props packs**. They are a combination of a resourcepack + datapack needed to get and display props properly in the world.<br/>
+Here is the step-by-step process to make a prop pack, [using the provided helper app](#use-the-ggpi-prop-pack-helper) or [manually](#create-a-props-manually).
 
-## Using the template
 
-Creating a props pack from scratch can be a tedious task and takes a lot of time. Fortunately, there is a [template pack](https://github.com/geegaz/GGPIPropsPack) available to skip most of the most boring, long and repetitive steps. To create your own props pack, I'd recommend using it instead of starting from scratch.
+## Use the GGPI prop pack helper
+> 1. [Set up your models](#set-up-your-models)
+> 2. [Fill in the fields](#fill-in-the-fields)
+> 3. [Get the props](#get-the-props)
 
-The template already contains a base model to use as a parent, which has the display properties setup. Simply add `"parent": "prop/template/base"` to your model so you don't have to write the display properties. When the model is finished, put into the `prop` folder. 
+Making and getting props manually can be tiring to set up. GGPI prop pack helper tries to help, by giving you an interface to generate automatically the custom model data and a datapack with the loot tables of all the props in the pack.
 
-Once you feel satisfied with your models, just run the script at the root of your prop pack. It will do 2 things:
-- Generate the custom model data for each model in the `prop` folder into the clay ball model.
-- Create a `data` folder with the loot tables for every prop, thus allowing the prop pack to be used as a datapack. This will also create a namespace using the name of the root folder, and an advancement for the "installed datapacks" tab ([see the advancement datapack convention](https://mc-datapacks.github.io/en/conventions/datapack_advancement.html))
+[GGPI prop pack helper]()
 
-To use the pack as a datapack too, copy it into the datapacks folder of your world and either re-join the world or type `/reload` ingame. If you were sucessful, the pack should appear in the "installed datapack" advancement tab alongside GGPI.
+> GGPI prop pack helper was coded with Python 3.9, and so requires you to have Python installed to work.
 
-From there, the props can be retrieved by using the commands:
+<br/>
+
+1. ### Set up your models
+
+GGPI displays models in the world using small invisible armor stands with the model on their head. To make sure the size and position of the model is right, and to work with the GGPI prop pack helper it's recommended to use the template pack provided with it in the "Packs" folder.
+
+The template already contains a base model to use as a parent, which has the display properties set up. Simply add `"parent": "prop/template/base"` to your model so you don't have to write the display properties.<br/>
+In [Blockbench](https://blockbench.net/), fill the "Parent Model" field in your project properties with `prop/template/base`:
+
+[[images/Blockbench.png]]
+
+Then, save your model in the "assets/minecraft/models/prop" folder to make sure the helper app will find it.
+
+> If you prefer to set up the pack yourself, here is `prop/template/base.json`: <br/>
+(also refer to [Create a prop manually](#create-a-prop-manually))
+```json
+{
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [75, 45, 0],
+			"translation": [0, 2.5, 0],
+			"scale": [0.375, 0.375, 0.375]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [75, 45, 0],
+			"translation": [0, 2.5, 0],
+			"scale": [0.375, 0.375, 0.375]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 45, 0],
+			"scale": [0.4, 0.4, 0.4]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, 225, 0],
+			"scale": [0.4, 0.4, 0.4]
+		},
+		"ground": {
+			"translation": [0, 3, 0],
+			"scale": [0.25, 0.25, 0.25]
+		},
+		"gui": {
+			"rotation": [30, 225, 0],
+			"scale": [0.625, 0.625, 0.625]
+		},
+		"head": {
+			"translation": [-0.01, -14.65, -0.01],
+			"scale": [2.292, 2.292, 2.292]
+		},
+		"fixed": {
+			"scale": [0.5, 0.5, 0.5]
+		}
+	}
+}
 ```
+
+<br/>
+
+2. ### Fill in the fields
+
+Once you've created some models, launch "App.pyw".<br/>
+This window will open:
+
+[[images/helper_app.png]]
+
+Let's review what each of these fields are (fields marked with * are required):
+
+- ***Source resources directory:** resourcepack where your models are located. Your pack will look for models in ".../assets/minecraft/models/prop"
+- ***Base item & id:** the item to wich the custom model data will be added, and the fist 3 digits of the custom model data (to use as an id)
+- **Pack name:** name that will be used in the advancement tab and used to create the datapack namespace. If not specified, the name of the source directory will be used
+- ***Pack icon:** the item to use as the icon in the advancement tab, use `@model:...` with the name of a model in the pack to use this model as the icon
+- **Pack description:** description that will be used in both the "pack.mcmeta" and the advancement description
+- ***Exported resource pack directory:** name of the directory to export the resourcepack into. Need to create the directory, can be the same one as the source.
+- ***Exported data pack directory:** name of the directory to export the datapack into. Need to create the directory, must be new.
+
+When each of the required field is specified, click "Generate" to generate the pack in the export resourcepack and datapack directories !<br/>
+Your current settings will be saved in "Resources/data.json", which means you can add models to the source resourcepack and re-generate the pack very fast.
+
+<br/>
+
+3. ### Get the props
+
+Once ingame, type `/reload` to reload the datapack and activate the resourcepack (or press `f3 + T` to reload the resourcepack).
+
+[[images/ingame_resourcepack_installed.png]]
+
+If everything exported properly, you should see the advancement for your pack beside the GGPI advancement !
+
+[[images/ingame_propspack_installed.png]]
+
+Once everything is loaded, get the props with
+
+```mcfunction
 /loot give @s loot <namespace>:ggpi/items/props/all_props
 /loot spawn ~ ~ ~ loot <namespace>:ggpi/items/props/all_props
 ```
-or `/loot give @s loot <namespace>:ggpi/items/props/<prop_name>` for only one prop.
+or use `/loot give @s loot <namespace>:ggpi/items/props/<prop_name>` for only one prop.
 
-[Template pack available here](https://github.com/geegaz/GGPIPropsPack)
+You now have a prop pack ready to use ! 
 
-## Creating a props pack
-For finer control over your props, you might want to create them from scratch. If that's the case, this next section is for you.
+## Create a prop manually
 
-The next part is going to assume you have created a base resourcepacks and .json model, and will not walk you through the basics of resourcepack creation ([check this tutorial on resourcepack creation](https://minecraft.gamepedia.com/Tutorials/Creating_a_resource_pack)).
+> 1. [Set up your model](#set-up-your-model)
+> 2. [Get the prop](#get-the-prop)
 
-1. ### Setting up your model
+For finer control over your props or to make additional functionnalities, you might want to create prop packs from scratch. If that's the case, this next section is for you.
 
-Once you have a model ready to use in a resourcepack, you will need to modify its display properties so it appears right when placed as a prop. The props are displayed on the head of a small armor stand, so they can appear smaller and too high when placed. Here is the display property to make a 16x16 cube model appear as a full block when placed as a prop:
+The next part is going to assume you have created a base resourcepacks and .json models, and will not walk you through the basics of resourcepack creation ([tutorial on resourcepack creation](https://minecraft.gamepedia.com/Tutorials/Creating_a_resource_pack)).
+
+<br/>
+
+1. ### Set up your model
+
+Once you have a model ready to use in a resourcepack, you will need to modify its display property so it appears right when placed as a prop. If you didn't use the template pack, here is the display property to make a 16x16 cube model appear as a full block when placed:
 
 ```json
+...
+
 "display": {
 	"head": {
 		"translation": [-0.01, -14.65, -0.01],
@@ -77,8 +198,10 @@ Once you have a model ready to use in a resourcepack, you will need to modify it
 }
 ```
 
-After your model is setup, you will need to choose a vanilla item to which you will add custom model data so it can display your model. Add a predicate to the overrides of this model and give it the path to your custom prop model and a custom model data you will use ([see this post on Planet Minecraft for more informations on custom model data](https://www.planetminecraft.com/forums/communities/texturing/new-1-14-custom-item-models-tuto-578834/)):
+After your model is set up, you will need to choose a vanilla item to add custom model data to, so it can display your model. Add a predicate to the overrides of this item's model and give it the path to your model, and a custom model data ([my post on Planet Minecraft on how to use custom model data](https://www.planetminecraft.com/forums/communities/texturing/new-1-14-custom-item-models-tuto-578834/)):
 ```json
+...
+
 "overrides": [
 	{
 		"predicate": {
@@ -88,10 +211,11 @@ After your model is setup, you will need to choose a vanilla item to which you w
 	}
 ]
 ```
-
 Your model is now ready to be used as a prop !
 
-2. ### Getting the prop
+<br/>
+
+2. ### Get the prop
 
 Once ingame, activate the resourcepack and give yourself the prop with the following command:
 ```
