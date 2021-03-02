@@ -3,12 +3,12 @@
 You'll find here more informations on how to use the GGPI datapack and its props packs here
 
 > - [Installation](#installation)
-> - [Use the datapack]()
->   - [Prop Placer]()
->   - [Prop Eraser]()
-> - [Use props packs]()
->   - [Use the GGPI prop pack helper]()
->   - [Create a props pack manually]()
+> - [Use the datapack](#use-the-datapack)
+>   - [Prop Placer](#prop-placer)
+>   - [Prop Eraser](#prop-eraser)
+> - [Use prop packs](#use-prop-packs)
+>   - [Use the GGPI prop pack helper](#use-the-ggpi-prop-pack-helper)
+>   - [Create a prop manually](#create-a-prop-manually)
 
 # Installation
 
@@ -57,10 +57,11 @@ Use this tool to delete the props you placed.
 
 <br/>
 
-# Use props packs
+# Use prop packs
 However, this datapack has no use without **props packs**. They are a combination of a resourcepack + datapack needed to get and display props properly in the world.<br/>
-Here is the step-by-step process to make a prop pack, [using the provided helper app](#use-the-ggpi-prop-pack-helper) or [manually](#create-a-props-manually).
+Here is the step-by-step process to make a prop pack, [using the provided helper app](#use-the-ggpi-prop-pack-helper) or [manually](#create-a-prop-manually).
 
+<br/>
 
 ## Use the GGPI prop pack helper
 > 1. [Set up your models](#set-up-your-models)
@@ -171,6 +172,8 @@ Once everything is loaded, get the props with
 or use `/loot give @s loot <namespace>:ggpi/items/props/<prop_name>` for only one prop.
 
 You now have a prop pack ready to use ! 
+
+<br/>
 
 ## Create a prop manually
 
