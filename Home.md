@@ -9,14 +9,13 @@ You'll find here more informations on how to use the GGPI datapack and its props
 > - [Use prop packs](#use-prop-packs)
 >   - [Use the GGPI prop pack helper](#use-the-ggpi-prop-pack-helper)
 >   - [Create a prop manually](#create-a-prop-manually)
+> - [Screenshots](#screenshots)
 
 # Installation
 
 GGPI relies on a main datapack (the repository you're viewing) to actually place models in the world.
 
-To install it, download the latest version in [**Releases**](https://github.com/geegaz/GGPI/releases) or on [**Planet Minecraft** (coming soon)](), and put it in the "datapacks" folder of your world.
-
-Type `/reload` in the chat. If the datapack was installed properly you should see the "GGPI - Prop Interaction" advancement appear in the advancements screen.
+To install it, download the latest version in [**Releases**](https://github.com/geegaz/GGPI/releases) or on [**Planet Minecraft** (coming soon)](), and put it in the "datapacks" folder of your world. Type `/reload` in the chat - if the datapack was installed properly you should see the "GGPI - Prop Interaction" advancement appear in the advancements screen.
 
 [[images/ingame_datapack_installed.png]]
 
@@ -27,15 +26,19 @@ Type `/reload` in the chat. If the datapack was installed properly you should se
 
 The GGPI datapack introduces 2 tools: the **Prop Placer** and the **Prop Eraser**.
 
+<br/>
+
 ## Prop Placer
 ```
 /loot give @s loot geegaz:ggpi/items/prop_placer
 ```
 Use this tool to place a prop in the world.
 
-- **Right click:** Place prop where you're looking. Uses your head's rotation to set the Y rotation of the prop.
+> The placer can be used from any hand, but you need to have a prop in your other hand: with the placer in your offhand, you can cycle through multiple props in your hotbar more easily.
 
-- **Shift-Right click:** Place prop snapped to the block. The Y rotation of the prop will be snapped to a 45° rotation too. This is useful to align models precisely and make fake blocks.
+- **Right click:** place prop where you're looking. Uses your head's rotation to set the Y rotation of the prop
+
+- **Shift-Right click:** place prop snapped to the block. The Y rotation of the prop will be snapped to a 45° rotation too. This is useful to align models precisely and make fake blocks
 
 [[images/prop_placer.png]]
 
@@ -47,20 +50,18 @@ Use this tool to place a prop in the world.
 ```
 Use this tool to delete the props you placed.
 
->If you made a mistake and erased the wrong prop, you can undo the last erases by shift-clicking with the Prop Eraser. Your last erases are forgotten if you leave the world / server.
+> The spot to aim at to delete a prop is indicated by a red cloud at the bottom of the prop. If you made a mistake and erased the wrong prop, you can undo the last erases by shift-clicking with the Prop Eraser.
 
-- **Right click:** erase prop
+- **Right click:** erase prop where you're looking
 
-- **Shift-Right click:** Undo last erase.
+- **Shift-Right click:** undo last erase. The max number of undo you can do is configurable with `/scoreboard players set ggpi.config ggpi.var`. Your last erases are forgotten if you leave the world / server
 
 [[images/prop_eraser.png]]
 
 <br/>
 
 # Use prop packs
-However, this datapack has no use without **props packs**. They are a resourcepack (+ datapack sometimes) needed to get and display props properly in the world.
-
-Here is the step-by-step process to make a prop pack, [using the provided helper app](#use-the-ggpi-prop-pack-helper) or [manually](#create-a-prop-manually).
+However, this datapack has no use without **props packs**. They are a resourcepack (+ datapack sometimes) needed to get and display props properly in the world. Here is the step-by-step process to make a prop pack, [using the provided helper app](#use-the-ggpi-prop-pack-helper) or [manually](#create-a-prop-manually).
 
 <br/>
 
@@ -79,13 +80,9 @@ Making and getting props manually can be tiring to set up. GGPI prop pack helper
 
 1. ### Set up your models
 
-GGPI displays models in the world using small invisible armor stands with the model on their head.
+GGPI displays models in the world using small invisible armor stands with the model on their head. To make sure the size and position of the model is right, and to work with the GGPI prop pack helper it's recommended to **use the template pack provided with it in the "Packs" folder.**
 
-To make sure the size and position of the model is right, and to work with the GGPI prop pack helper it's recommended to **use the template pack provided with it in the "Packs" folder.**
-
-The template already contains a base model to use as a parent, which has the display properties set up. Simply add `"parent": "prop/template/base"` to your model so you don't have to write the display properties.
-
-In [Blockbench](https://blockbench.net/), fill the "Parent Model" field in your project properties with `prop/template/base`:
+The template already contains a base model to use as a parent, which has the display properties set up. Simply add `"parent": "prop/template/base"` to your model so you don't have to write the display properties. In [Blockbench](https://blockbench.net/), fill the "Parent Model" field in your project properties with `prop/template/base`:
 
 [[images/Blockbench.png]]
 
@@ -146,6 +143,7 @@ Let's review what each of these fields are (fields marked with * are required):
 - ***Source resources directory:** resourcepack where your models are located. Your pack will look for models in ".../assets/minecraft/models/prop"
 
 - ***Base item & id:** the item to wich the custom model data will be added, and the fist 3 digits of the custom model data (to use as an id)
+>Note: please use an actual item and not a block item, or it might break the block's model (since we're overriding it). If you plan to use the same id for multiple packs, use different items or the packs will be incompatible (one of the packs will override the other one's model)
 
 - **Pack name:** name that will be used in the advancement tab and used to create the datapack namespace. If not specified, the name of the source directory will be used
 
@@ -157,29 +155,24 @@ Let's review what each of these fields are (fields marked with * are required):
 
 - ***Exported data pack directory:** name of the directory to export the datapack into. Need to create the directory, must be new.
 
-When each of the required field is specified, click "Generate" to generate the pack in the export resourcepack and datapack directories !
-
-Your current settings will be saved in "Resources/data.json", which means you can add models to the source resourcepack and re-generate the pack very fast.
+When each of the required field is specified, click "Generate" to generate the pack in the export resourcepack and datapack directories ! Your current settings will be saved in "Resources/data.json", which means you can add models to the source resourcepack and re-generate the pack very fast.
 
 <br/>
 
 3. ### Get the props
 
-Once ingame, type `/reload` to reload the datapack and activate the resourcepack (or press `f3 + T` to reload the resourcepack).
+Once ingame, type `/reload` to reload the datapack and activate the resourcepack (or press `f3 + T` to reload the resourcepack). If everything exported properly, you should see the advancement for your pack beside the GGPI advancement !
 
 [[images/ingame_resourcepack_installed.png]]
 
-If everything exported properly, you should see the advancement for your pack beside the GGPI advancement !
-
 [[images/ingame_propspack_installed.png]]
 
-Once everything is loaded, get the props with
+Once everything is loaded, get all the props with the commands below or use `/loot give @s loot <namespace>:ggpi/items/props/<prop_name>` for only one prop.
 
 ```
 /loot give @s loot <namespace>:ggpi/items/props/all_props
 /loot spawn ~ ~ ~ loot <namespace>:ggpi/items/props/all_props
 ```
-or use `/loot give @s loot <namespace>:ggpi/items/props/<prop_name>` for only one prop.
 
 You now have a prop pack ready to use ! 
 
@@ -238,3 +231,12 @@ Replace `<item_name>` with the item you used as a base for your custom model dat
 
 If you executed these steps right, you should now have a prop ready to be placed !
 
+<br/>
+
+# Screenshots
+
+Using the [Default Props pack (coming soon)]()
+
+[[images/screenshot_2.png]]
+
+[[images/screenshot_3.png]]
