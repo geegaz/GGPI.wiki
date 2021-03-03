@@ -72,7 +72,7 @@ However, this datapack has no use without **props packs**. They are a resourcepa
 
 Making and getting props manually can be tiring to set up. GGPI prop pack helper tries to help, by giving you an interface to generate automatically the custom model data and a datapack with the loot tables of all the props in the pack.
 
-[GGPI prop pack helper](https://github.com/geegaz/GGPIPropPackHelper/releases)
+### **[GGPI prop pack helper](https://github.com/geegaz/GGPIPropPackHelper/releases)**
 
 > GGPI prop pack helper was coded with Python 3.9, and so requires you to have Python installed to work.
 
