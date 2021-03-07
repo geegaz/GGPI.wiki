@@ -15,7 +15,7 @@ You'll find here more informations on how to use the GGPI datapack and its props
 
 GGPI relies on a main datapack (the repository you're viewing) to actually place models in the world.
 
-To install it, download the latest version in [**Releases**](https://github.com/geegaz/GGPI/releases) or on [**Planet Minecraft** (coming soon)](), and put it in the "datapacks" folder of your world. Type `/reload` in the chat - if the datapack was installed properly you should see the "GGPI - Prop Interaction" advancement appear in the advancements screen.
+To install it, download the latest version in [**Releases**](https://github.com/geegaz/GGPI/releases) or on [**Planet Minecraft**](https://www.planetminecraft.com/data-pack/ggpi-props-interaction/), and put it in the "datapacks" folder of your world. Type `/reload` in the chat - if the datapack was installed properly you should see the "GGPI - Prop Interaction" advancement appear in the advancements screen.
 
 [[images/ingame_datapack_installed.png]]
 
@@ -235,7 +235,7 @@ If you executed these steps right, you should now have a prop ready to be placed
 
 # Screenshots
 
-Using the [Default Props pack (coming soon)]()
+Using the [Default Props pack](https://www.planetminecraft.com/data-pack/default-props-ggpi-prop-pack/)
 
 [[images/screenshot_2.png]]
 
